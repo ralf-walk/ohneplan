@@ -1231,7 +1231,7 @@ function obClick(e){const t=e.target.closest('button');if(!t)return;obRead();
   if(t.dataset.oskip){if(OB.s===1)OB.p={sex:'',exp:'fort',goal:OB.p.goal};if(OB.s===2){OB.g={sport:'lauf'};OB.p.goal='balance'}if(OB.s===3)OB.eq.clear();
     if(OB.s===2){ST.goals=[];save()}OB.s++;obRender();return}
   if(t.dataset.onext){if(OB.s>0&&!obApply(OB.s))return;OB.s++;obRender();return}
-  if(t.dataset.odone){obClose();setTimeout(()=>{const q=$('q');if(q){q.scrollIntoView({block:'center'});q.focus()}},50)}}
+  if(t.dataset.odone){obClose();if(location.hash&&location.hash!=='#heute')location.hash='#heute';setTimeout(()=>{const q=$('q');if(q){q.scrollIntoView({block:'center'});q.focus()}},120)}}
 /* Wer sich anmeldet, bekommt sein Profil aus dem Konto: Start-Flow schließen */
 addEventListener('tf-signin',()=>{if($('ob'))obClose()});
 if(ST.ob===0&&!ST.entries.length&&window.tfAuth)tfAuth.ready.then(u=>{if(!u&&ST.ob===0&&!ST.entries.length)obShow()});

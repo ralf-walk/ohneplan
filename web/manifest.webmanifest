@@ -1,0 +1,11 @@
+{
+  "name": "Tagesform",
+  "short_name": "Tagesform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "lang": "de",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }]
+}

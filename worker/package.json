@@ -1,0 +1,11 @@
+{
+  "name": "tagesform-coach",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "build": "esbuild src/index.js --bundle --minify --format=esm --platform=neutral --main-fields=module,main --conditions=worker,browser --outfile=dist/worker.js"
+  },
+  "dependencies": { "@anthropic-ai/sdk": "^1.23.0" },
+  "devDependencies": { "esbuild": "^0.28.2", "wrangler": "^4.0.0" }
+}

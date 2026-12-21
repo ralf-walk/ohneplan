@@ -10,5 +10,5 @@ window.TF_CONFIG = {
     messagingSenderId: "1068799263961",
     appId: "1:1068799263961:web:1489342ec6a031e418eac8"
   },
-  coachUrl: ""
+  coachUrl: "https://tagesform-coach.ralfg-walk.workers.dev"
 };

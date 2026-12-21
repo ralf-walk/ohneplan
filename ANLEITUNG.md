@@ -31,7 +31,7 @@ Worker `tagesform-coach`, verbunden mit diesem Repo (Root-Verzeichnis `worker`, 
 - `ANTHROPIC_API_KEY` (von console.anthropic.com)
 - `ALLOWED_EMAILS` (deine E-Mail, damit nur du den Coach auf deine Kosten nutzt)
 
-Die Worker-Adresse steht in `web/firebase-config.js` bei `coachUrl`.
+Die Worker-Adresse steht in `web/firebase-config.js` bei `coachUrl` (https://tagesform-coach.ralfg-walk.workers.dev).
 
 ## 4. Alte Daten übernehmen
 

@@ -1,6 +1,6 @@
 {
-  "name": "Tagesform",
-  "short_name": "Tagesform",
+  "name": "Ohne Plan – Training ohne Trainingsplan",
+  "short_name": "Ohne Plan",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

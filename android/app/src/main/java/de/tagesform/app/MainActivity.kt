@@ -134,7 +134,7 @@ class MainActivity : Activity() {
                 .setMessage(
                     "Google erlaubt die Anmeldung nicht innerhalb von Apps.\n\n" +
                     "Melde dich mit E-Mail und Passwort an. Hast du dein Konto mit Google angelegt, " +
-                    "öffne Tagesform einmal im Browser und lege unter Profil > Daten " +
+                    "öffne Ohne Plan einmal im Browser und lege unter Profil > Daten " +
                     "ein Passwort für die Handy-App fest."
                 )
                 .setPositiveButton("OK", null)
@@ -274,7 +274,7 @@ class MainActivity : Activity() {
             a{margin-top:20px;padding:14px 28px;background:#2347ff;color:#fff;border-radius:12px;
             text-decoration:none;font-size:17px}</style></head>
             <body><h2>Keine Verbindung</h2>
-            <p>Tagesform braucht zum Öffnen kurz Internet. Danach läuft das Eintragen auch ohne Netz weiter.</p>
+            <p>Ohne Plan braucht zum Öffnen kurz Internet. Danach läuft das Eintragen auch ohne Netz weiter.</p>
             <a href="$START_URL">Nochmal versuchen</a></body></html>
         """.trimIndent()
         web.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)

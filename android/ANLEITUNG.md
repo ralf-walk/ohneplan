@@ -1,6 +1,6 @@
 # Tagesform Android-App (Version 2, Firebase)
 
-Stand 21.12.2026. `Tagesform.apk` öffnet die Web-App unter https://ohneplan.pages.dev/ in einer eigenen App-Hülle.
+Stand 21.12.2026. `OhnePlan.apk` öffnet die Web-App unter https://ohneplan.pages.dev/ in einer eigenen App-Hülle.
 (`Tagesform-claude-alt.apk` ist die alte Version, die noch das Claude-Artifact zeigt.)
 
 ## Installieren

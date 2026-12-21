@@ -10,7 +10,7 @@ Stand 21.12.2026. Aufbau des Repos:
 | `firestore.rules` | Sicherheitsregeln: jede Person sieht nur ihre eigenen Daten |
 | `android/` | Android-App (WebView-Hülle mit nativem Diktat), siehe `android/ANLEITUNG.md` |
 
-Kosten: Firebase Spark und Cloudflare Pages/Workers sind kostenlos. Nur der KI-Coach kostet: mit Claude Opus 5.5 grob 3 bis 7 Cent pro Vorschlag. Günstiger geht es mit `MODEL = "claude-sonnet-5-5"` (etwa halb so teuer) oder `"claude-haiku-5-5"` in `worker/wrangler.toml`.
+Kosten: Firebase Spark und Cloudflare Pages/Workers sind kostenlos. Nur der KI-Coach kostet je Vorschlag ein paar Cent beim gewählten Anbieter (Standard: Mistral Large über `MISTRAL_API_KEY`; Modell in `worker/wrangler.toml` bei `MISTRAL_MODEL`).
 
 ## 1. Firebase (console.firebase.google.com)
 
@@ -28,7 +28,7 @@ Pages-Projekt `ohneplan` im persönlichen Cloudflare-Konto, verbunden mit diesem
 
 Worker `tagesform-coach`, verbunden mit diesem Repo (Root-Verzeichnis `worker`, Deploy-Befehl `npx wrangler deploy`). In `worker/wrangler.toml` stehen `FIREBASE_PROJECT_ID`, `ALLOWED_ORIGINS` und `MODEL`. Im Dashboard unter Settings > Variables and Secrets als **Secret** eintragen:
 
-- `ANTHROPIC_API_KEY` (von console.anthropic.com)
+- `MISTRAL_API_KEY` (von console.mistral.ai; Standard-Anbieter, `PROVIDER = "mistral"`). Wer lieber Claude nutzt: `PROVIDER = "claude"` und `ANTHROPIC_API_KEY` (von platform.claude.com).
 - `ALLOWED_EMAILS` (deine E-Mail, damit nur du den Coach auf deine Kosten nutzt)
 
 Die Worker-Adresse steht in `web/firebase-config.js` bei `coachUrl` (https://tagesform-coach.ralfg-walk.workers.dev).

@@ -1,5 +1,5 @@
 /* Tagesform KI-Coach: Cloudflare Worker.
-   Prüft das Firebase-Login-Token, ruft Claude auf und gibt den Text zurück. Der API-Key bleibt hier geheim. */
+   Prüft das Firebase-Login-Token, ruft Mistral (Standard) oder Claude auf und gibt den Text zurück. Der API-Key bleibt hier geheim. */
 import Anthropic from '@anthropic-ai/sdk';
 
 const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -36,6 +36,31 @@ async function verifyIdToken(token, projectId) {
   return payload;
 }
 
+/* Mistral (Chat Completions, JSON-Modus) */
+async function askMistral(env, prompt, reply) {
+  if (!env.MISTRAL_API_KEY) return reply(502, { error: 'api_key' });
+  let r;
+  try {
+    r = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.MISTRAL_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: env.MISTRAL_MODEL || 'mistral-large-latest',
+        messages: [{ role: 'user', content: prompt }],
+        response_format: { type: 'json_object' },
+        max_tokens: 4000
+      })
+    });
+  } catch { return reply(502, { error: 'upstream' }); }
+  if (r.status === 429) return reply(429, { error: 'rate_limited' });
+  if (r.status === 401 || r.status === 403) return reply(502, { error: 'api_key' });
+  if (!r.ok) return reply(502, { error: 'upstream', status: r.status });
+  const j = await r.json();
+  const c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+  const text = typeof c === 'string' ? c : Array.isArray(c) ? c.map(x => x.text || '').join('') : '';
+  return reply(200, { text, model: j.model });
+}
+
 const list = s => (s || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
 
 export default {
@@ -63,6 +88,8 @@ export default {
     let prompt;
     try { ({ prompt } = await request.json()); } catch { return reply(400, { error: 'body' }); }
     if (typeof prompt !== 'string' || !prompt || prompt.length > MAX_PROMPT) return reply(400, { error: 'prompt' });
+
+    if ((env.PROVIDER || 'mistral') === 'mistral') return askMistral(env, prompt, reply);
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
     try {

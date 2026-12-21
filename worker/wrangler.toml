@@ -9,8 +9,12 @@ keep_vars = true
 FIREBASE_PROJECT_ID = "ohneplan-58866"
 # Erlaubte Seiten, kommagetrennt
 ALLOWED_ORIGINS = "https://ohneplan.pages.dev"
+# KI-Anbieter: "mistral" (Standard) oder "claude"
+PROVIDER = "mistral"
+MISTRAL_MODEL = "mistral-large-latest"
 MODEL = "claude-opus-5-5"
 
 # Geheimnisse (im Cloudflare-Dashboard unter Settings > Variables and Secrets als "Secret"):
-#   ANTHROPIC_API_KEY  API-Key von console.anthropic.com
+#   MISTRAL_API_KEY    API-Key von console.mistral.ai (bei PROVIDER = "mistral")
+#   ANTHROPIC_API_KEY  API-Key von platform.claude.com (bei PROVIDER = "claude")
 #   ALLOWED_EMAILS     E-Mails, die den Coach nutzen dürfen (kommagetrennt). Steht bewusst nicht hier, weil das Repo öffentlich ist.

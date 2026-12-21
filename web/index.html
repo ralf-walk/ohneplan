@@ -363,7 +363,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
           <li>Laufen, Radfahren und Schwimmen belasten die beteiligten Muskeln je nach Art (Grundlage, Lang, Schwelle, Intervall). Mit Ausdauerziel plant die App 3 Läufe bzw. 2 Rad- oder Schwimmeinheiten pro Woche, höchstens 1 bis 2 davon intensiv, und leitet die Tempi aus deinem Ziel ab.</li>
         </ul>
         <p>Laufen und Radfahren belasten vor allem Beine und Waden, je nach Dauer und Intensität (locker, Tempo, Intervall, Maximalpuls). Dazu kommt die Gesamtbelastung für Kreislauf und Nerven, die nach etwa 2 Tagen abgebaut ist. </p>
-        <p>Den Vorschlag für die nächste Einheit erstellt Claude als KI-Coach. Die App gibt ihm Erholung, Gesamtbelastung, Wochenbilanz, Verlauf der letzten 14 Tage, Ziele, Profil und deinen Wunsch für heute. Er entscheidet selbst, ob Kraft, Ausdauer oder Pause gerade passt. Ohne KI-Zugang zeigt die App einen einfachen Vorschlag nach festen Regeln.</p>
+        <p>Den Vorschlag für die nächste Einheit erstellt ein KI-Coach (Mistral). Die App gibt ihm Erholung, Gesamtbelastung, Wochenbilanz, Verlauf der letzten 14 Tage, Ziele, Profil und deinen Wunsch für heute. Er entscheidet selbst, ob Kraft, Ausdauer oder Pause gerade passt. Ohne KI-Zugang zeigt die App einen einfachen Vorschlag nach festen Regeln.</p>
         <p>Die App lernt aus deinem Verlauf: Fällt eine Übung schwer, obwohl die Muskeln erst kurz vorher dran waren, oder bringst du weniger Leistung als beim letzten Mal, verlängert sie die Erholungszeit dieser Muskeln. Fällt es leicht trotz Restbelastung, verkürzt sie sie.</p>
         <p>Zielfortschritt: Kraft als geschätztes Maximum für eine Wiederholung aus deinem besten Satz, Laufen als Prognose für die Zieldistanz aus deinem besten Lauf (Riegel-Formel, ohne Intervalle).</p>
         <p>Das sind Faustwerte aus der Trainingspraxis, keine medizinische Messung.</p>
@@ -955,7 +955,7 @@ function ruleSugg(){
   ${hr&&pick.g==='beine'?`<p class="small" style="margin-top:10px;color:var(--h3)">${hrTxt} Wenn Beine, dann leicht, mit Reserven oder als Technik.</p>`:''}<ul class="sl">${list.map(c=>`<li><button class="sx" type="button" data-ex="${c.x.id}">${ico(c.x.id)}<span style="flex:1"><b>${c.x.n}</b><small>${why(c)}</small></span><span class="add">+ Eintragen</span></button></li>`).join('')||'<li class="small mute">Für diese Gruppe sind die Muskeln gerade noch zu belastet.</li>'}</ul>
   <p class="note">${aiNote} Trainier, wonach dir heute ist, die App trägt es einfach ein.</p>`;
 }
-/* ---------- KI-Coach (Claude) ---------- */
+/* ---------- KI-Coach (über den Worker, Standard Mistral) ---------- */
 let coach=null,AI=null,aiBusy=false,aiErr='',aiFail=null,aiTimer=null,wish='';
 try{AI=JSON.parse(localStorage.getItem(KEY+'.coach')||'null')}catch(e){}
 function getCoach(n){if(window.claude&&window.claude.use){window.claude.use('sample').then(x=>{if(x){coach=x;renderSugg()}},()=>{})}else if(n<20)setTimeout(()=>getCoach(n+1),300)}getCoach(0);
@@ -999,7 +999,7 @@ const wishForm=()=>coach?`<form class="inrow" id="wishF" style="margin-top:16px"
 const sHead=(t,src)=>`<div class="shead"><span class="sbadge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>Empfehlung für heute</span><span class="small mute">${src}</span></div><h2 class="stitle">${t}</h2>`;
 function renderSugg(){
   const key=coachKey();
-  if(aiBusy){$('sugg').innerHTML=`${sHead('Wird gerade erstellt …','vom KI-Coach')}<p class="small" style="margin-top:8px">Claude schaut sich deine Erholung, deinen Verlauf und deine Ziele an …</p><ul class="sl">${'<li><div class="sx" style="opacity:.45"><span><b>&nbsp;</b><small>&nbsp;</small></span></div></li>'.repeat(3)}</ul>`;return}
+  if(aiBusy){$('sugg').innerHTML=`${sHead('Wird gerade erstellt …','vom KI-Coach')}<p class="small" style="margin-top:8px">Der KI-Coach schaut sich deine Erholung, deinen Verlauf und deine Ziele an …</p><ul class="sl">${'<li><div class="sx" style="opacity:.45"><span><b>&nbsp;</b><small>&nbsp;</small></span></div></li>'.repeat(3)}</ul>`;return}
   if(AI&&AI.key===key&&AI.v){const v=AI.v;
     $('sugg').innerHTML=`${sHead(esc(v.fokus||'Training'),'vom KI-Coach')}
     <p class="why"><b>Warum:</b> ${esc(v.begruendung||'')}</p>
@@ -1007,8 +1007,8 @@ function renderSugg(){
     ${Array.isArray(v.meiden)&&v.meiden.length?`<p class="small" style="margin-top:12px"><b>Heute eher meiden:</b> ${esc(v.meiden.join(', '))}</p>`:''}
     ${v.tipp?`<p class="small mute" style="margin-top:6px">${esc(v.tipp)}</p>`:''}
     ${wishForm()}
-    <p class="note">Von Claude erstellt aus deiner Erholung, deinem Verlauf und deinen Zielen (${relDay(AI.at)}, ${hm(AI.at)}). Nur ein Vorschlag, trainier, wonach dir ist.</p>`;return}
-  if(coach&&aiFail!==key){clearTimeout(aiTimer);aiTimer=setTimeout(fetchAI,900);aiBusy=false;$('sugg').innerHTML=`${sHead('Wird gerade erstellt …','vom KI-Coach')}<p class="small" style="margin-top:8px">Claude schaut sich deine Erholung, deinen Verlauf und deine Ziele an …</p>`;return}
+    <p class="note">Vom KI-Coach erstellt aus deiner Erholung, deinem Verlauf und deinen Zielen (${relDay(AI.at)}, ${hm(AI.at)}). Nur ein Vorschlag, trainier, wonach dir ist.</p>`;return}
+  if(coach&&aiFail!==key){clearTimeout(aiTimer);aiTimer=setTimeout(fetchAI,900);aiBusy=false;$('sugg').innerHTML=`${sHead('Wird gerade erstellt …','vom KI-Coach')}<p class="small" style="margin-top:8px">Der KI-Coach schaut sich deine Erholung, deinen Verlauf und deine Ziele an …</p>`;return}
   ruleSugg();if(coach)$('sugg').insertAdjacentHTML('beforeend',wishForm());
 }
 $('sugg').addEventListener('submit',e=>{e.preventDefault();wish=($('wish').value||'').trim().slice(0,300);aiFail=null;clearTimeout(aiTimer);fetchAI()});

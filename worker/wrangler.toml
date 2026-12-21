@@ -2,14 +2,15 @@ name = "tagesform-coach"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
+keep_vars = true
 
 [vars]
 # Firebase-Projekt-ID (aus firebase-config.js, Feld projectId)
 FIREBASE_PROJECT_ID = "ohneplan-58866"
 # Erlaubte Seiten, kommagetrennt
-ALLOWED_ORIGINS = "https://tagesform.pages.dev"
-# Nur diese E-Mails dürfen den Coach nutzen (kommagetrennt). Leer = jedes angemeldete Konto.
-ALLOWED_EMAILS = ""
+ALLOWED_ORIGINS = "https://ohneplan.pages.dev"
 MODEL = "claude-opus-5-5"
 
-# Geheimnis, nicht hier eintragen:  npx wrangler secret put ANTHROPIC_API_KEY
+# Geheimnisse (im Cloudflare-Dashboard unter Settings > Variables and Secrets als "Secret"):
+#   ANTHROPIC_API_KEY  API-Key von console.anthropic.com
+#   ALLOWED_EMAILS     E-Mails, die den Coach nutzen dürfen (kommagetrennt). Steht bewusst nicht hier, weil das Repo öffentlich ist.

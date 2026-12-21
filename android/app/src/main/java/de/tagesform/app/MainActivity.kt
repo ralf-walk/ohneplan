@@ -36,12 +36,12 @@ import org.json.JSONObject
 class MainActivity : Activity() {
 
     companion object {
-        const val START_URL = "https://tagesform.pages.dev/"
+        const val START_URL = "https://ohneplan.pages.dev/"
         private const val REQ_MIC = 1
         private const val REQ_DICT = 2
         // Hosts, die in der App bleiben duerfen (die App und ihre Vorschau-Adressen)
         private val TRUSTED_HOSTS: Pattern =
-            Pattern.compile("(^|\\.)tagesform\\.pages\\.dev$")
+            Pattern.compile("(^|\\.)ohneplan\\.pages\\.dev$")
     }
 
     private lateinit var web: WebView

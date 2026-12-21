@@ -17,29 +17,21 @@ Kosten: Firebase Spark und Cloudflare Pages/Workers sind kostenlos. Nur der KI-C
 1. **Projekt anlegen**, z. B. `tagesform`. Google Analytics brauchst du nicht.
 2. **Web-App registrieren**: Projektübersicht > `</>` (Web) > Name „Tagesform“, Firebase Hosting *nicht* anhaken. Den angezeigten `firebaseConfig`-Block in `web/firebase-config.js` einsetzen (oder Claude schicken).
 3. **Authentication** > Jetzt starten > Anmeldemethoden: **Google** und **E-Mail/Passwort** aktivieren.
-4. **Authentication > Einstellungen > Autorisierte Domains**: `tagesform.pages.dev` hinzufügen (bzw. deine Pages-Adresse).
+4. **Authentication > Einstellungen > Autorisierte Domains**: `ohneplan.pages.dev` hinzufügen (bzw. deine Pages-Adresse).
 5. **Firestore Database** > Datenbank erstellen > Standort `eur3 (europe-west)` > Produktionsmodus. Dann Reiter **Regeln**: Inhalt von `firestore.rules` einfügen > Veröffentlichen.
 
-## 2. App hochladen (Cloudflare Pages)
+## 2. App (Cloudflare Pages, aus GitHub)
 
-1. dash.cloudflare.com > Workers & Pages > Erstellen > Pages > **Assets hochladen**.
-2. Projektname `tagesform` (ergibt `https://tagesform.pages.dev`).
-3. Den Ordner `web/` (mit ausgefüllter `firebase-config.js`) hineinziehen > Bereitstellen.
+Pages-Projekt `ohneplan` im persönlichen Cloudflare-Konto, verbunden mit diesem Repo: Branch `main`, kein Build-Befehl, Ausgabeordner `web`. Jeder Push auf `main` veröffentlicht automatisch unter https://ohneplan.pages.dev.
 
-Für Updates: dasselbe Projekt > Neue Bereitstellung > Ordner erneut hochladen.
+## 3. KI-Coach (Cloudflare Worker, aus GitHub)
 
-## 3. KI-Coach (Cloudflare Worker)
+Worker `tagesform-coach`, verbunden mit diesem Repo (Root-Verzeichnis `worker`, Deploy-Befehl `npx wrangler deploy`). In `worker/wrangler.toml` stehen `FIREBASE_PROJECT_ID`, `ALLOWED_ORIGINS` und `MODEL`. Im Dashboard unter Settings > Variables and Secrets als **Secret** eintragen:
 
-In `worker/wrangler.toml` eintragen: `FIREBASE_PROJECT_ID` (= `projectId`), `ALLOWED_ORIGINS` (deine Pages-Adresse) und unbedingt `ALLOWED_EMAILS` (deine E-Mail), damit nur du den Coach auf deine Kosten nutzt. Dann im Ordner `worker/` (Node.js nötig):
+- `ANTHROPIC_API_KEY` (von console.anthropic.com)
+- `ALLOWED_EMAILS` (deine E-Mail, damit nur du den Coach auf deine Kosten nutzt)
 
-```
-npm install
-npx wrangler login
-npx wrangler secret put ANTHROPIC_API_KEY     # Key aus console.anthropic.com einfügen
-npx wrangler deploy
-```
-
-Die angezeigte Adresse (`https://tagesform-coach.<name>.workers.dev`) in `web/firebase-config.js` bei `coachUrl` eintragen und `web/` neu hochladen.
+Die Worker-Adresse steht in `web/firebase-config.js` bei `coachUrl`.
 
 ## 4. Alte Daten übernehmen
 

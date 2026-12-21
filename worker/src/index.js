@@ -45,7 +45,7 @@ async function askMistral(env, prompt, reply) {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.MISTRAL_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: env.MISTRAL_MODEL || 'mistral-large-latest',
+        model: env.MISTRAL_MODEL || 'mistral-small-latest',
         messages: [{ role: 'user', content: prompt }],
         response_format: { type: 'json_object' },
         max_tokens: 4000

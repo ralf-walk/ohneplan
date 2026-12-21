@@ -11,7 +11,7 @@ FIREBASE_PROJECT_ID = "ohneplan-58866"
 ALLOWED_ORIGINS = "https://ohneplan.pages.dev"
 # KI-Anbieter: "mistral" (Standard) oder "claude"
 PROVIDER = "mistral"
-MISTRAL_MODEL = "mistral-large-latest"
+MISTRAL_MODEL = "mistral-small-latest"
 MODEL = "claude-opus-5-5"
 
 # Geheimnisse (im Cloudflare-Dashboard unter Settings > Variables and Secrets als "Secret"):

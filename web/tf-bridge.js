@@ -212,6 +212,7 @@
       let b = document.getElementById('tfLoginTop');
       if (!b) { b = h('button', { id: 'tfLoginTop', class: 'linkbtn', type: 'button', style: 'min-height:28px;display:block', onclick: openLogin }, 'Anmelden'); top.after(b); }
       b.hidden = !!u || !configured;
+      b.style.display = b.hidden ? 'none' : 'block'; /* Inline-display würde [hidden] sonst überstimmen */
     }
     const note = document.getElementById('syncNote');
     if (!note) return;

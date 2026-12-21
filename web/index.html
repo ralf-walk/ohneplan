@@ -1161,7 +1161,10 @@ route();renderAll();
 try{const d=JSON.parse(localStorage.getItem(KEY+'.draft')||'null');if(d&&Date.now()-d.at<3*24*H){items=(d.items||[]).filter(i=>i&&EX[i.ex]||i&&!i.ex).map(i=>({...i,guess:i.guess||[],kept:1}));$('q').value=d.q||'';run();if(items.length)hint('Deine noch nicht gespeicherten Eingaben sind wieder da.')}}catch(e){}
 setInterval(()=>{if(!document.hidden)paint()},60e3);
 /* ---------- Start-Flow beim ersten Öffnen (Profil, Ziele, Studio; erst lokal, beim Anmelden ins Konto) ---------- */
-const OB={s:0,p:{sex:'',exp:'fort',goal:'balance'},g:{sport:'lauf'},eq:new Set()};
+const OB={s:0,p:{sex:'',exp:'fort',goal:'balance'},eq:new Set()};
+/* Schritt 2 zeigt dieselbe Ziele-Karte wie Fortschritt: das Element wird kurz in den Start-Flow geholt */
+let obGHome=null;
+function obPark(){const g=$('goals');if(obGHome&&g&&g.parentNode!==obGHome[0]){obGHome[0].insertBefore(g,obGHome[1]);if(gForm){gForm=null;renderGoals()}}}
 const OBEQ=['langhantel','kurzhantel','kabel','maschine','stange','dip','lauf','rad','schwimm'];
 const obWhy=t=>`<p class="obwhy"><b>Wofür?</b>${t}</p>`;
 const obSeg=(k,label,opts,cur)=>`<div class="obseg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-ok="${k}" data-ov="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
@@ -1169,7 +1172,7 @@ const obOpt=t=>` <span class="obopt">(${t})</span>`;
 function obSteps(n){return `<div class="obtop"><span class="oblbl obmute">Schritt ${n} von 3</span><button type="button" class="oblbl obmute oblink" data-oskip="1">Überspringen</button></div><div class="obbars" aria-hidden="true">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div>`}
 const obHead=(t,s)=>`<div class="obhead"><h1 class="obh" id="obt" tabindex="-1">${t}</h1><p>${s}</p></div>`;
 function obHtml(){
-  const p=OB.p,g=OB.g;
+  const p=OB.p;
   if(OB.s===0)return `<div class="obbrand"><i></i><span class="oblbl">Tagesform</span></div>
   <div class="obhead obhero"><h1 class="obh" id="obt" tabindex="-1">Trainiere<br>ohne Plan.</h1><p>Trag ein, was du geschafft hast. Tagesform zeigt dir, welche Muskeln frisch sind, und schlägt das nächste Training vor.</p></div>
   <div class="obcard"><span class="oblbl">In 3 kurzen Schritten</span><ol class="obol"><li><b>01</b>Über dich: Alter, Gewicht, Erfahrung</li><li><b>02</b>Deine Ziele</li><li><b>03</b>Dein Studio</li></ol><p class="obwhy">Alles optional, dauert etwa 30 Sekunden. Später änderbar unter Profil und Übungen.</p></div>
@@ -1182,8 +1185,7 @@ function obHtml(){
   <div class="obfoot"><p class="oberr" id="ob-err" role="alert"></p><button type="button" class="obpri" data-onext="1">Weiter</button></div>`;
   if(OB.s===2)return obSteps(2)+obHead('Deine Ziele','Wähle, worauf du hinarbeitest.')+`
   <div class="obf"><span class="oblbl">Schwerpunkt</span>${obSeg('goal','Schwerpunkt',[['aufbau','Muskelaufbau'],['kraft','Kraft'],['balance','Ausgewogen']],p.goal)}${obWhy('Legt Wiederholungsbereich und Sätze pro Woche fest, die der Coach vorschlägt.')}</div>
-  <div class="obcard"><span class="oblbl">Kraftziel${obOpt('optional')}</span><div class="obgrid3"><div class="obf" style="grid-column:span 2"><span class="obwhy">Übung</span>${pickBtn('data-gpick="1" id="ob-ex"',g.ex||null)}</div><label class="obf"><span class="obwhy">Ziel kg</span><input id="ob-kg" class="obinp" type="number" inputmode="decimal" step="2.5" min="1" placeholder="100" value="${esc(g.kg??'')}"></label></div></div>
-  <div class="obcard"><span class="oblbl">Ausdauerziel${obOpt('optional')}</span>${obSeg('sport','Sportart',Object.keys(SP).map(k=>[k,{lauf:'Laufen',rad:'Rad',schwimm:'Schwimmen'}[k]]),g.sport)}<div class="obgrid2"><label class="obf"><span class="obwhy">Strecke (km)</span><input id="ob-km" class="obinp" type="number" inputmode="decimal" step="0.1" min="0.1" placeholder="${{lauf:5,rad:40,schwimm:1}[g.sport]}" value="${esc(g.km??'')}"></label><label class="obf"><span class="obwhy">Zeit unter</span><input id="ob-time" class="obinp" inputmode="decimal" placeholder="${{lauf:'20:00',rad:'1:20:00',schwimm:'25:00'}[g.sport]}" value="${esc(g.time??'')}"></label></div></div>
+  <div id="ob-goalslot"></div>
   ${obWhy('Ziele erscheinen als Fortschrittsbalken. Sie heben das Wochenziel der beteiligten Muskeln, und der KI-Coach plant Tempo und Gewichte darauf hin.')}
   <div class="obfoot"><p class="oberr" id="ob-err" role="alert"></p><button type="button" class="obpri" data-onext="1">Weiter</button></div>`;
   if(OB.s===3)return obSteps(3)+obHead('Dein Studio','Tipp an, was es bei dir nicht gibt.')+`
@@ -1199,37 +1201,30 @@ function obHtml(){
   ${obWhy('Deine Daten kannst nur du lesen. Für Vorschläge bekommt der KI-Coach deine 7-Tage-Bilanz, Profil und Ziele, ohne Name und E-Mail.')}
   <div class="obfoot"><button type="button" class="obpri" data-odone="1">Erstes Training eintragen</button></div>`;
 }
-function obRender(){const d=$('ob');if(!d)return;closePicker();d.innerHTML=`<div class="obw">${obHtml()}</div>`;d.scrollTop=0;const t=$('obt');if(t)t.focus({preventScroll:true})}
+function obRender(){const d=$('ob');if(!d)return;closePicker();obPark();d.innerHTML=`<div class="obw">${obHtml()}</div>`;
+  const sl=$('ob-goalslot'),g=$('goals');if(sl&&g){if(!obGHome)obGHome=[g.parentNode,g.nextSibling];sl.replaceWith(g);renderGoals()}d.scrollTop=0;const t=$('obt');if(t)t.focus({preventScroll:true})}
 function obRead(){const v=id=>$(id)?$(id).value.trim():undefined;
   if(OB.s===1){OB.p.age=v('ob-age');OB.p.bw=v('ob-bw')}
-  if(OB.s===2){OB.g.kg=v('ob-kg');OB.g.km=v('ob-km');OB.g.time=v('ob-time')}}
+}
 function obErr(t){const e=$('ob-err');if(e)e.textContent=t;return false}
 /* übernimmt die Eingaben eines Schritts; false = Eingabe unplausibel */
-function obApply(s){const p=OB.p,g=OB.g,num=x=>+String(x||'').replace(',','.');
+function obApply(s){const p=OB.p,num=x=>+String(x||'').replace(',','.');
   if(s===1){const a=Math.round(num(p.age)),w=num(p.bw);
     if(p.age&&!(a>=14&&a<=90))return obErr('Bitte ein Alter zwischen 14 und 90 eingeben.');
     if(p.bw&&!(w>=30&&w<=250))return obErr('Bitte ein Gewicht zwischen 30 und 250 kg eingeben.');
     if(p.age)ST.profile.age=a;if(p.bw)ST.profile.bw=Math.round(w*2)/2;
     if(p.sex)ST.profile.sex=p.sex;else delete ST.profile.sex;ST.profile.exp=p.exp}
-  if(s===2){const kg=num(g.kg),km=num(g.km),mi=toMin(g.time||'');
-    if(g.kg&&!g.ex)return obErr('Bitte eine Übung für dein Kraftziel wählen.');
-    if(g.ex&&!(kg>0))return obErr('Bitte ein Zielgewicht eingeben oder die Übung leer lassen.');
-    if((g.km||g.time)&&!(km>0&&mi>0))return obErr('Bitte Strecke und Zeit eingeben, z. B. 5 und 20:00.');
-    ST.profile.goal=p.goal;ST.goals=[];
-    if(g.ex&&kg>0)ST.goals.push({id:'g'+(uid++),type:'kraft',ex:g.ex,kg});
-    if(km>0&&mi>0)ST.goals.push({id:'g'+(uid++),type:'lauf',sport:g.sport,km,min:mi})}
+  if(s===2)ST.profile.goal=p.goal;
   if(s===3){ST.off=ST.off||{};for(const k of OBEQ){const ids=XL.map(r=>r[0]).filter(id=>EQOF[id]===k);for(const id of ids){if(OB.eq.has(k))ST.off[id]=true;else delete ST.off[id]}}}
   save();return true}
 function obShow(){if($('ob'))return;const d=document.createElement('div');d.id='ob';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Willkommen bei Tagesform');document.body.append(d);document.documentElement.classList.add('obopen');
   d.addEventListener('click',obClick);d.addEventListener('input',obRead);obRender()}
-function obClose(){ST.ob=1;save();const d=$('ob');if(d)d.remove();document.documentElement.classList.remove('obopen');closePicker();renderAll()}
-function obClick(e){const t=e.target.closest('button');if(!t)return;obRead();
-  if(t.dataset.gpick){if($('pickp')){closePicker();return}openPicker(t,OB.g.ex||'bank',id=>{OB.g.ex=id;obRender()},id=>!EX[id].cardio);return}
-  if(t.dataset.ok){OB[t.dataset.ok==='sport'?'g':'p'][t.dataset.ok]=t.dataset.ov;if(t.dataset.ok==='sport'){OB.g.km='';OB.g.time=''}obRender();return}
+function obClose(){ST.ob=1;save();obPark();const d=$('ob');if(d)d.remove();document.documentElement.classList.remove('obopen');closePicker();renderAll()}
+function obClick(e){const t=e.target.closest('button');if(!t||t.closest('#goals,#pickp'))return;obRead();
+  if(t.dataset.ok){OB.p[t.dataset.ok]=t.dataset.ov;obRender();return}
   if(t.dataset.oeq){const k=t.dataset.oeq;OB.eq.has(k)?OB.eq.delete(k):OB.eq.add(k);t.setAttribute('aria-pressed',String(!OB.eq.has(k)));return}
   if(t.dataset.ologin){if(window.tfAuth)tfAuth.openLogin();return}
-  if(t.dataset.oskip){if(OB.s===1)OB.p={sex:'',exp:'fort',goal:OB.p.goal};if(OB.s===2){OB.g={sport:'lauf'};OB.p.goal='balance'}if(OB.s===3)OB.eq.clear();
-    if(OB.s===2){ST.goals=[];save()}OB.s++;obRender();return}
+  if(t.dataset.oskip){if(OB.s===1)OB.p={sex:'',exp:'fort',goal:OB.p.goal};if(OB.s===2)OB.p.goal='balance';if(OB.s===3)OB.eq.clear();OB.s++;obRender();return}
   if(t.dataset.onext){if(OB.s>0&&!obApply(OB.s))return;OB.s++;obRender();return}
   if(t.dataset.odone){obClose();if(location.hash&&location.hash!=='#heute')location.hash='#heute';setTimeout(()=>{const q=$('q');if(q){q.scrollIntoView({block:'center'});q.focus()}},120)}}
 /* Wer sich anmeldet, bekommt sein Profil aus dem Konto: Start-Flow schließen */

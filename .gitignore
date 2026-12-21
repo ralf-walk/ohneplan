@@ -8,3 +8,11 @@ worker/.dev.vars
 *.zip
 tagesform-daten-export*.json
 .DS_Store
+android/keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+.kotlin/
+android/.kotlin/

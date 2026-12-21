@@ -103,6 +103,7 @@
     'auth/popup-closed-by-user': 'Anmeldung abgebrochen.',
     'auth/network-request-failed': 'Keine Verbindung. Versuch es gleich nochmal.',
     'auth/unauthorized-domain': 'Diese Adresse ist in Firebase noch nicht freigegeben (Authentication > Einstellungen > Autorisierte Domains).',
+    'tf/native-google': 'Google-Anmeldung auf dem Handy hat nicht geklappt. Versuch es nochmal oder nutze E-Mail und Passwort.',
     'auth/operation-not-allowed': 'Diese Anmeldeart ist in Firebase noch nicht eingeschaltet.'
   };
   const errText = e => ERR[e && e.code] || 'Anmelden gerade nicht möglich.';
@@ -142,8 +143,10 @@
           try { await auth.sendPasswordResetEmail(email.value.trim()); msg.style.color = 'var(--mute)'; msg.textContent = 'Wir haben dir einen Link zum Zurücksetzen geschickt.'; }
           catch (e) { msg.textContent = errText(e); }
         } }, 'Passwort vergessen?')));
-    const google = inWebView ? '' : h('div', {},
-      h('button', { class: 'btn', type: 'button', style: 'width:100%', onclick: () => busy(() => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())) }, 'Mit Google anmelden'),
+    const N = window.TagesformNative;
+    const nativeGoogle = inWebView && N && typeof N.googleAvailable === 'function' && N.googleAvailable();
+    const google = inWebView && !nativeGoogle ? '' : h('div', {},
+      h('button', { class: 'btn', type: 'button', style: 'width:100%', onclick: () => busy(() => nativeGoogle ? googleViaApp() : auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())) }, 'Mit Google anmelden'),
       h('p', { class: 'small mute', style: 'text-align:center;margin:12px 0' }, 'oder mit E-Mail'));
     const d = h('dialog', { class: 'tf-dlg', 'aria-label': 'Anmelden' },
       h('div', { class: 'row between', style: 'align-items:center;margin-bottom:12px' },
@@ -154,6 +157,19 @@
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
     document.body.append(d);
     return d;
+  }
+
+  /* Android-App: Google-Konto über die Kontoauswahl des Handys, das Token meldet uns bei Firebase an */
+  function googleViaApp() {
+    return new Promise((resolve, reject) => {
+      window.tfNativeGoogle = (type, val) => {
+        window.tfNativeGoogle = null;
+        if (type === 'token') auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(val)).then(resolve, reject);
+        else if (type === 'cancel') reject({ code: 'auth/popup-closed-by-user' });
+        else { console.warn('Google-Anmeldung in der App:', val); reject({ code: 'tf/native-google' }); }
+      };
+      window.TagesformNative.googleSignIn();
+    });
   }
 
   async function signOut() {

@@ -1,16 +1,27 @@
-# Tagesform Android-App (Version 2, Firebase)
+# Ohne Plan – Android-App
 
-Stand 21.12.2026. `OhnePlan.apk` öffnet die Web-App unter https://ohneplan.pages.dev/ in einer eigenen App-Hülle.
-(`Tagesform-claude-alt.apk` ist die alte Version, die noch das Claude-Artifact zeigt.)
+WebView-Hülle um https://ohneplan.pages.dev mit zwei nativen Teilen:
+- Diktat über die Android-Spracherkennung (JS-Brücke `TagesformNative`)
+- Google-Anmeldung über den Credential Manager: das Handy liefert ein Google-ID-Token,
+  die Web-App meldet sich damit per `signInWithCredential` bei Firebase an.
+  Voraussetzung: Android-App `de.tagesform.app` mit SHA-1 des Signaturschlüssels in Firebase eingetragen.
 
-## Installieren
-APK aufs Handy laden und öffnen. Android fragt einmal, ob der Browser/Dateimanager Apps installieren darf. Die alte Version wird einfach aktualisiert (gleicher Signaturschlüssel).
+## Bauen (Android Studio oder Kommandozeile)
 
-## Anmelden
-In der App nur mit **E-Mail und Passwort** (Google lässt keine Anmeldung in eingebetteten Browsern zu). Hast du dein Konto im Browser mit Google angelegt: dort unter Profil > Daten „Passwort für die Handy-App festlegen“, dann in der App mit derselben E-Mail anmelden.
+1. `tagesform-release.jks` nach `android/` legen und `android/keystore.properties` anlegen
+   (beide stehen in `.gitignore`, nie committen):
+   ```
+   storeFile=tagesform-release.jks
+   storePassword=…
+   keyAlias=tagesform
+   keyPassword=…
+   ```
+2. In Android Studio den Ordner `android/` öffnen, oder im Terminal:
+   ```
+   cd android
+   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+   ./gradlew assembleRelease
+   ```
+3. Ergebnis: `android/app/build/outputs/apk/release/app-release.apk`
 
-## Diktat
-Läuft über die Spracherkennung von Android (Google-App bzw. „Spracheingabe von Google“). Beim ersten Tippen aufs Mikro fragt Android nach der Mikrofon-Erlaubnis.
-
-## Neu bauen
-`bash build-apk.sh` (Werkzeuge siehe Kopf des Skripts). Adresse ändern: `START_URL` und `TRUSTED_HOSTS` in `MainActivity.kt`. Den Signaturschlüssel `tagesform-release.jks` (nicht im Repo) neben `build-apk.sh` legen und behalten, sonst gehen Updates nicht.
+Immer mit demselben Schlüssel signieren, sonst lässt sich die App nicht als Update installieren.

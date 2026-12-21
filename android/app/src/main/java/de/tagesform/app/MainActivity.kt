@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -24,12 +25,23 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.ProgressBar
+import androidx.credentials.CredentialManager
+import androidx.credentials.CredentialManagerCallback
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.GetCredentialResponse
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import java.util.concurrent.Executor
 import java.util.regex.Pattern
 import org.json.JSONObject
 
 /**
- * Tagesform: zeigt die Web-App (Cloudflare Pages + Firebase) in einer WebView.
- * - Anmeldung per E-Mail/Passwort (Firebase), bleibt im Speicher der WebView
+ * Ohne Plan: zeigt die Web-App (Cloudflare Pages + Firebase) in einer WebView.
+ * - Anmeldung per E-Mail/Passwort (Firebase) oder mit Google ueber den Credential Manager:
+ *   das Handy liefert ein Google-ID-Token, die Web-App meldet sich damit bei Firebase an
  * - Diktat ueber die Android-Spracherkennung (JS-Bruecke TagesformNative), weil die WebView keine Web-Spracherkennung hat
  * - Zurueck-Taste geht in der Seite zurueck
  */
@@ -37,6 +49,8 @@ class MainActivity : Activity() {
 
     companion object {
         const val START_URL = "https://ohneplan.pages.dev/"
+        // OAuth-Web-Client des Firebase-Projekts (Authentication > Google > Web-SDK-Konfiguration)
+        private const val WEB_CLIENT_ID = "1068799263961-n97ddc9u3hpuonknq9pg5mn35lb7612v.apps.googleusercontent.com"
         private const val REQ_MIC = 1
         private const val REQ_DICT = 2
         // Hosts, die in der App bleiben duerfen (die App und ihre Vorschau-Adressen)
@@ -69,7 +83,7 @@ class MainActivity : Activity() {
         s.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         s.setSupportMultipleWindows(false)
         s.javaScriptCanOpenWindowsAutomatically = true
-        // Kennung fuer die Web-App: dort wird der Google-Login ausgeblendet
+        // Kennung fuer die Web-App: Google-Login laeuft dort nativ ueber TagesformNative.googleSignIn()
         s.userAgentString = s.userAgentString + " TagesformApp"
         web.addJavascriptInterface(DictBridge(), "TagesformNative")
 
@@ -130,13 +144,8 @@ class MainActivity : Activity() {
         if (isTrusted(host)) return false
         if (host == "accounts.google.com") {
             AlertDialog.Builder(this)
-                .setTitle("Google-Anmeldung geht hier nicht")
-                .setMessage(
-                    "Google erlaubt die Anmeldung nicht innerhalb von Apps.\n\n" +
-                    "Melde dich mit E-Mail und Passwort an. Hast du dein Konto mit Google angelegt, " +
-                    "öffne Ohne Plan einmal im Browser und lege unter Profil > Daten " +
-                    "ein Passwort für die Handy-App fest."
-                )
+                .setTitle("Google-Anmeldung")
+                .setMessage("Bitte nutze in der App den Button „Mit Google anmelden“ im Anmeldefenster.")
                 .setPositiveButton("OK", null)
                 .show()
             return true
@@ -209,6 +218,48 @@ class MainActivity : Activity() {
         fun stop() {
             runOnUiThread { recognizer?.stopListening() }
         }
+
+        @JavascriptInterface
+        fun googleAvailable(): Boolean = true
+
+        @JavascriptInterface
+        fun googleSignIn() {
+            runOnUiThread { startGoogleSignIn() }
+        }
+    }
+
+    // ---- Google-Anmeldung (Credential Manager) ---------------------------
+
+    private fun googleEvent(type: String, value: String) {
+        web.evaluateJavascript(
+            "window.tfNativeGoogle&&window.tfNativeGoogle(" + JSONObject.quote(type) + "," + JSONObject.quote(value) + ")", null
+        )
+    }
+
+    private fun startGoogleSignIn() {
+        val option = GetSignInWithGoogleOption.Builder(WEB_CLIENT_ID).build()
+        val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+        val onMain = Executor { r -> runOnUiThread(r) }
+        CredentialManager.create(this).getCredentialAsync(this, request, CancellationSignal(), onMain,
+            object : CredentialManagerCallback<GetCredentialResponse, GetCredentialException> {
+                override fun onResult(result: GetCredentialResponse) {
+                    val c = result.credential
+                    if (c is CustomCredential && c.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                        try {
+                            googleEvent("token", GoogleIdTokenCredential.createFrom(c.data).idToken)
+                        } catch (e: Exception) {
+                            googleEvent("error", "parse")
+                        }
+                    } else {
+                        googleEvent("error", "type")
+                    }
+                }
+
+                override fun onError(e: GetCredentialException) {
+                    if (e is GetCredentialCancellationException) googleEvent("cancel", "")
+                    else googleEvent("error", e.type + ": " + (e.message ?: ""))
+                }
+            })
     }
 
     private fun requestDictation() {
@@ -270,8 +321,8 @@ class MainActivity : Activity() {
         val html = """
             <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
             <style>body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;
-            justify-content:center;height:90vh;margin:0;text-align:center;color:#222;padding:0 24px}
-            a{margin-top:20px;padding:14px 28px;background:#2347ff;color:#fff;border-radius:12px;
+            justify-content:center;height:90vh;margin:0;text-align:center;color:#ecebe8;background:#121314;padding:0 24px}
+            a{margin-top:20px;padding:14px 28px;background:#e10600;color:#fff;border-radius:12px;
             text-decoration:none;font-size:17px}</style></head>
             <body><h2>Keine Verbindung</h2>
             <p>Ohne Plan braucht zum Öffnen kurz Internet. Danach läuft das Eintragen auch ohne Netz weiter.</p>

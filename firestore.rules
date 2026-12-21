@@ -7,7 +7,7 @@ service cloud.firestore {
       match /entries/{entryId} {
         allow read, delete: if request.auth != null && request.auth.uid == uid;
         allow create, update: if request.auth != null && request.auth.uid == uid
-          && request.resource.size() < 20000;
+          && request.resource.data.size() < 40;
       }
     }
   }

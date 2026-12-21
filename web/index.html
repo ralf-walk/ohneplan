@@ -255,6 +255,38 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
 :root[data-skin=d] #bodycard{background:radial-gradient(ellipse at 50% 45%,#202326,#141517 75%)}
 :root[data-skin=d] #entry h2{flex-wrap:wrap;row-gap:0}
 :root[data-skin=d] #entry h2::after{flex:0 0 100%;width:auto;background:linear-gradient(var(--acc),var(--acc)) 44px 0/38px 3px no-repeat}
+html.obopen,html.obopen body{overflow:hidden}
+#ob{position:fixed;inset:0;z-index:25;overflow-y:auto;background:repeating-linear-gradient(90deg,#141516 0 2px,#121314 2px 5px);color:#ecebe8}
+#ob .obw{max-width:440px;margin:0 auto;min-height:100%;box-sizing:border-box;padding:max(28px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+#ob .obh{margin:0;text-transform:uppercase;font-weight:900;font-stretch:62%;letter-spacing:.02em;color:#fff;line-height:.95;font-size:46px;outline:none}
+#ob .obhead{display:flex;flex-direction:column;gap:8px}#ob .obhead p{margin:0;color:#c9cbce;font-size:15px}
+#ob .obhero{margin-top:24px}#ob .obhero .obh{font-size:clamp(56px,17vw,72px)}#ob .obhero p{font-size:17px}
+#ob .oblbl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#ecebe8}
+#ob .obmute{color:#a8abb0}#ob .obopt{color:#a8abb0;text-transform:none;letter-spacing:0;font-weight:600}
+#ob .oblink{background:none;border:0;cursor:pointer;min-height:40px;padding:0}
+#ob .obwhy{margin:0;font-size:13px;line-height:1.4;color:#a8abb0}#ob .obwhy b{color:#ff6a5e;font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:6px}#ob .obwhy span{color:#ecebe8}
+#ob .obtop{display:flex;justify-content:space-between;align-items:center}#ob .obbars{display:flex;gap:4px;margin-top:-12px}#ob .obbars i{flex:1;height:4px;background:#34373b}#ob .obbars i.on{background:var(--acc)}
+#ob .obf{display:flex;flex-direction:column;gap:6px;min-width:0}#ob .obgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#ob .obgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ob .obinp{box-sizing:border-box;width:100%;min-height:48px;background:#0f1011;border:1px solid #3a3d41;color:#fff;font:600 17px Archivo,system-ui,sans-serif;padding:0 14px;border-radius:0}#ob .obinp::placeholder{color:#7d8187}
+#ob .obseg{display:flex;gap:2px;background:#0f1011;border:1px solid #3a3d41;padding:3px}#ob .obseg button{flex:1;min-height:42px;border:0;background:transparent;color:#ecebe8;font:700 14px Archivo,system-ui,sans-serif;cursor:pointer;padding:0 4px}#ob .obseg button[aria-pressed=true]{background:var(--acc);color:#fff}
+#ob .obcard{background:linear-gradient(180deg,#232528,#1b1d1f);border:1px solid #3a3d41;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));padding:14px;display:flex;flex-direction:column;gap:10px}
+#ob .obcard .pick{border-radius:0;min-height:48px;background:#0f1011;border-color:#3a3d41}
+#ob .obol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}#ob .obol b{color:var(--acc);font-weight:900;margin-right:10px}
+#ob .obfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#ob .obpri,#ob .obsec{display:flex;align-items:center;justify-content:center;width:100%;cursor:pointer;font-family:inherit}
+#ob .obpri{min-height:52px;background:var(--acc);color:#fff;border:0;font-weight:900;font-stretch:80%;text-transform:uppercase;letter-spacing:.06em;font-size:17px}
+#ob .obsec{min-height:48px;background:transparent;border:1px solid #4a4e54;color:#ecebe8;font-weight:700;font-size:15px}
+#ob .oberr{margin:0;color:#ff6a5e;font-size:14px;min-height:0}#ob .oberr:empty{display:none}
+#ob .obbrand{display:flex;align-items:center;gap:10px}#ob .obbrand i{width:28px;height:28px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}#ob .obbrand .oblbl{font-size:15px;letter-spacing:.14em}
+#ob .obeq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ob .obeq button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;background:#0f1011;border:1px solid #34373b;color:#7d8187;font:700 12.5px Archivo,system-ui,sans-serif;cursor:pointer;padding:6px}
+#ob .obeq button[aria-pressed=true]{background:#2a2d31;border-color:var(--acc);box-shadow:inset 0 3px 0 var(--acc);color:#fff}
+#ob .obeq svg,#ob .obnote svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ob .obnote{flex-direction:row;align-items:flex-start;padding:12px 14px}#ob .obnote svg{flex:none;width:20px;height:20px;stroke:#ff6a5e;stroke-width:2}
+#ob .obstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}#ob .obstats div{background:#0f1011;padding:8px 4px;display:flex;flex-direction:column}#ob .obstats b{font-size:26px;font-weight:900;font-stretch:62%;color:#fff}
+#ob .obgl{display:grid;gap:4px;font-size:14px}#ob .obgl div{display:flex;justify-content:space-between;gap:8px}
+#ob .obacc{box-shadow:inset 0 3px 0 var(--ok)}
+#ob .pickp{border-radius:0}
 @media(max-width:700px){:root[data-skin=d] nav{background:#121314;border-top:2px solid var(--acc)}:root[data-skin=d] nav a{font-size:10.5px;letter-spacing:0;padding:0 2px;min-width:0;font-stretch:80%}}
 </style>
 </head>
@@ -1120,7 +1152,7 @@ function renderStrip(){
 }
 function renderAll(){hdr();renderExamples();learn();renderStrip();renderEx();renderGoals();renderEnd();paint();renderSugg();renderWeek();renderHist();renderProfile()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-if(!load()){ST.goals=defGoals();saveLocal()}else saveLocal();
+if(!load()){ST.goals=[];ST.ob=0;saveLocal()}else saveLocal();
 function hdr(){$('today').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(ST.demo?' · mit Beispieldaten':'')}
 hdr();syncUI();
 learn();
@@ -1128,6 +1160,81 @@ learn();
 route();renderAll();
 try{const d=JSON.parse(localStorage.getItem(KEY+'.draft')||'null');if(d&&Date.now()-d.at<3*24*H){items=(d.items||[]).filter(i=>i&&EX[i.ex]||i&&!i.ex).map(i=>({...i,guess:i.guess||[],kept:1}));$('q').value=d.q||'';run();if(items.length)hint('Deine noch nicht gespeicherten Eingaben sind wieder da.')}}catch(e){}
 setInterval(()=>{if(!document.hidden)paint()},60e3);
+/* ---------- Start-Flow beim ersten Öffnen (Profil, Ziele, Studio; erst lokal, beim Anmelden ins Konto) ---------- */
+const OB={s:0,p:{sex:'',exp:'fort',goal:'balance'},g:{sport:'lauf'},eq:new Set()};
+const OBEQ=['langhantel','kurzhantel','kabel','maschine','stange','dip','lauf','rad','schwimm'];
+const obWhy=t=>`<p class="obwhy"><b>Wofür?</b>${t}</p>`;
+const obSeg=(k,label,opts,cur)=>`<div class="obseg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-ok="${k}" data-ov="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+const obOpt=t=>` <span class="obopt">(${t})</span>`;
+function obSteps(n){return `<div class="obtop"><span class="oblbl obmute">Schritt ${n} von 3</span><button type="button" class="oblbl obmute oblink" data-oskip="1">Überspringen</button></div><div class="obbars" aria-hidden="true">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div>`}
+const obHead=(t,s)=>`<div class="obhead"><h1 class="obh" id="obt" tabindex="-1">${t}</h1><p>${s}</p></div>`;
+function obHtml(){
+  const p=OB.p,g=OB.g;
+  if(OB.s===0)return `<div class="obbrand"><i></i><span class="oblbl">Tagesform</span></div>
+  <div class="obhead obhero"><h1 class="obh" id="obt" tabindex="-1">Trainiere<br>ohne Plan.</h1><p>Trag ein, was du geschafft hast. Tagesform zeigt dir, welche Muskeln frisch sind, und schlägt das nächste Training vor.</p></div>
+  <div class="obcard"><span class="oblbl">In 3 kurzen Schritten</span><ol class="obol"><li><b>01</b>Über dich: Alter, Gewicht, Erfahrung</li><li><b>02</b>Deine Ziele</li><li><b>03</b>Dein Studio</li></ol><p class="obwhy">Alles optional, dauert etwa 30 Sekunden. Später änderbar unter Profil und Übungen.</p></div>
+  <div class="obfoot"><button type="button" class="obpri" data-onext="1">Los geht's</button>${window.tfAuth&&tfAuth.configured?'<button type="button" class="obsec" data-ologin="1">Ich habe schon ein Konto</button>':''}<p class="obwhy" style="text-align:center">Kein Konto nötig. Deine Daten bleiben erst einmal nur auf diesem Gerät.</p></div>`;
+  if(OB.s===1)return obSteps(1)+obHead('Über dich','Damit Erholung und Vorschläge zu dir passen.')+`
+  <div class="obgrid2"><label class="obf"><span class="oblbl">Alter</span><input id="ob-age" class="obinp" type="number" inputmode="numeric" min="14" max="90" placeholder="z. B. 38" value="${esc(p.age??'')}"></label><label class="obf"><span class="oblbl">Gewicht (kg)</span><input id="ob-bw" class="obinp" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="z. B. 85" value="${esc(p.bw??'')}"></label></div>
+  <div class="obf" style="margin-top:-8px">${obWhy('<span>Alter:</span> Ab 30 erholen sich Muskeln etwas langsamer, danach rechnet die Erholungsanzeige.')}${obWhy('<span>Gewicht:</span> Zählt bei Klimmzügen, Dips und Liegestützen als Last und ergibt deine relative Kraft.')}</div>
+  <div class="obf"><span class="oblbl">Geschlecht${obOpt('optional')}</span>${obSeg('sex','Geschlecht',[['m','Männlich'],['w','Weiblich'],['','Keine Angabe']],p.sex)}${obWhy('Nur für die Körperfigur in der Muskel-Heatmap.')}</div>
+  <div class="obf"><span class="oblbl">Trainingserfahrung</span>${obSeg('exp','Trainingserfahrung',[['neu','Unter 1 Jahr'],['fort','1–3 Jahre'],['erf','Über 3 Jahre']],p.exp)}${obWhy('Einsteiger brauchen länger Pause und weniger Sätze pro Woche, Erfahrene etwas mehr.')}</div>
+  <div class="obfoot"><p class="oberr" id="ob-err" role="alert"></p><button type="button" class="obpri" data-onext="1">Weiter</button></div>`;
+  if(OB.s===2)return obSteps(2)+obHead('Deine Ziele','Wähle, worauf du hinarbeitest.')+`
+  <div class="obf"><span class="oblbl">Schwerpunkt</span>${obSeg('goal','Schwerpunkt',[['aufbau','Muskelaufbau'],['kraft','Kraft'],['balance','Ausgewogen']],p.goal)}${obWhy('Legt Wiederholungsbereich und Sätze pro Woche fest, die der Coach vorschlägt.')}</div>
+  <div class="obcard"><span class="oblbl">Kraftziel${obOpt('optional')}</span><div class="obgrid3"><div class="obf" style="grid-column:span 2"><span class="obwhy">Übung</span>${pickBtn('data-gpick="1" id="ob-ex"',g.ex||null)}</div><label class="obf"><span class="obwhy">Ziel kg</span><input id="ob-kg" class="obinp" type="number" inputmode="decimal" step="2.5" min="1" placeholder="100" value="${esc(g.kg??'')}"></label></div></div>
+  <div class="obcard"><span class="oblbl">Ausdauerziel${obOpt('optional')}</span>${obSeg('sport','Sportart',Object.keys(SP).map(k=>[k,{lauf:'Laufen',rad:'Rad',schwimm:'Schwimmen'}[k]]),g.sport)}<div class="obgrid2"><label class="obf"><span class="obwhy">Strecke (km)</span><input id="ob-km" class="obinp" type="number" inputmode="decimal" step="0.1" min="0.1" placeholder="${{lauf:5,rad:40,schwimm:1}[g.sport]}" value="${esc(g.km??'')}"></label><label class="obf"><span class="obwhy">Zeit unter</span><input id="ob-time" class="obinp" inputmode="decimal" placeholder="${{lauf:'20:00',rad:'1:20:00',schwimm:'25:00'}[g.sport]}" value="${esc(g.time??'')}"></label></div></div>
+  ${obWhy('Ziele erscheinen als Fortschrittsbalken. Sie heben das Wochenziel der beteiligten Muskeln, und der KI-Coach plant Tempo und Gewichte darauf hin.')}
+  <div class="obfoot"><p class="oberr" id="ob-err" role="alert"></p><button type="button" class="obpri" data-onext="1">Weiter</button></div>`;
+  if(OB.s===3)return obSteps(3)+obHead('Dein Studio','Tipp an, was es bei dir nicht gibt.')+`
+  <div class="obeq">${OBEQ.map(k=>`<button type="button" data-oeq="${k}" aria-pressed="${!OB.eq.has(k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EQ[k][1]}"/></svg>${EQ[k][0]}</button>`).join('')}</div>
+  ${obWhy('Vorschläge nutzen nur Geräte, die du hast. Fehlt eins, nimmt die App eine ähnliche Übung für dieselben Muskeln.')}
+  <div class="obcard obnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/></svg><p class="obwhy">Verletzt? Einzelne Muskelgruppen kannst du später unter Übungen abwählen.</p></div>
+  <div class="obfoot"><button type="button" class="obpri" data-onext="1">Fertig</button></div>`;
+  const pr=ST.profile,gl=ST.goals||[],stat=(v,l)=>`<div><b>${v}</b><span class="obwhy">${l}</span></div>`;
+  return `<div class="obhead obhero"><h1 class="obh" id="obt" tabindex="-1">Bereit.</h1><p>Dein Profil ist auf diesem Gerät gespeichert. Trag jetzt dein erstes Training ein, per Sprache oder Text.</p></div>
+  <div class="obcard"><span class="oblbl">Dein Profil</span><div class="obstats">${stat(pr.age||'–','Jahre')}${stat(pr.bw?nf(pr.bw)+' kg':'–','Gewicht')}${stat({neu:'< 1 J.',fort:'1–3 J.',erf:'> 3 J.'}[pr.exp]||'–','Erfahrung')}</div>
+  ${gl.length?`<div class="obgl">${gl.map(x=>x.type==='kraft'?`<div><span>${esc(EX[x.ex]?EX[x.ex].n:x.ex)}</span><span class="obmute">Ziel ${nf(x.kg)} kg</span></div>`:`<div><span>${SP[x.sport||'lauf'].n} ${nf(x.km)} km</span><span class="obmute">unter ${mmss(x.min)}</span></div>`).join('')}</div>`:'<p class="obwhy">Noch keine Ziele. Du kannst sie jederzeit unter Fortschritt anlegen.</p>'}</div>
+  ${window.tfAuth&&tfAuth.configured?`<div class="obcard obacc"><span class="oblbl">Konto anlegen${obOpt('empfohlen')}</span><p class="obwhy" style="color:#c9cbce">Mit Konto sind deine Daten auf allen Geräten gleich und gehen nicht verloren. Der KI-Coach braucht ein Konto.</p><button type="button" class="obsec" data-ologin="1">${tfAuth.inWebView?'Anmelden oder Konto erstellen':'Mit E-Mail oder Google anmelden'}</button></div>`:''}
+  ${obWhy('Deine Daten kannst nur du lesen. Für Vorschläge bekommt der KI-Coach deine 7-Tage-Bilanz, Profil und Ziele, ohne Name und E-Mail.')}
+  <div class="obfoot"><button type="button" class="obpri" data-odone="1">Erstes Training eintragen</button></div>`;
+}
+function obRender(){const d=$('ob');if(!d)return;closePicker();d.innerHTML=`<div class="obw">${obHtml()}</div>`;d.scrollTop=0;const t=$('obt');if(t)t.focus({preventScroll:true})}
+function obRead(){const v=id=>$(id)?$(id).value.trim():undefined;
+  if(OB.s===1){OB.p.age=v('ob-age');OB.p.bw=v('ob-bw')}
+  if(OB.s===2){OB.g.kg=v('ob-kg');OB.g.km=v('ob-km');OB.g.time=v('ob-time')}}
+function obErr(t){const e=$('ob-err');if(e)e.textContent=t;return false}
+/* übernimmt die Eingaben eines Schritts; false = Eingabe unplausibel */
+function obApply(s){const p=OB.p,g=OB.g,num=x=>+String(x||'').replace(',','.');
+  if(s===1){const a=Math.round(num(p.age)),w=num(p.bw);
+    if(p.age&&!(a>=14&&a<=90))return obErr('Bitte ein Alter zwischen 14 und 90 eingeben.');
+    if(p.bw&&!(w>=30&&w<=250))return obErr('Bitte ein Gewicht zwischen 30 und 250 kg eingeben.');
+    if(p.age)ST.profile.age=a;if(p.bw)ST.profile.bw=Math.round(w*2)/2;
+    if(p.sex)ST.profile.sex=p.sex;else delete ST.profile.sex;ST.profile.exp=p.exp}
+  if(s===2){const kg=num(g.kg),km=num(g.km),mi=toMin(g.time||'');
+    if(g.kg&&!g.ex)return obErr('Bitte eine Übung für dein Kraftziel wählen.');
+    if(g.ex&&!(kg>0))return obErr('Bitte ein Zielgewicht eingeben oder die Übung leer lassen.');
+    if((g.km||g.time)&&!(km>0&&mi>0))return obErr('Bitte Strecke und Zeit eingeben, z. B. 5 und 20:00.');
+    ST.profile.goal=p.goal;ST.goals=[];
+    if(g.ex&&kg>0)ST.goals.push({id:'g'+(uid++),type:'kraft',ex:g.ex,kg});
+    if(km>0&&mi>0)ST.goals.push({id:'g'+(uid++),type:'lauf',sport:g.sport,km,min:mi})}
+  if(s===3){ST.off=ST.off||{};for(const k of OBEQ){const ids=XL.map(r=>r[0]).filter(id=>EQOF[id]===k);for(const id of ids){if(OB.eq.has(k))ST.off[id]=true;else delete ST.off[id]}}}
+  save();return true}
+function obShow(){if($('ob'))return;const d=document.createElement('div');d.id='ob';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Willkommen bei Tagesform');document.body.append(d);document.documentElement.classList.add('obopen');
+  d.addEventListener('click',obClick);d.addEventListener('input',obRead);obRender()}
+function obClose(){ST.ob=1;save();const d=$('ob');if(d)d.remove();document.documentElement.classList.remove('obopen');closePicker();renderAll()}
+function obClick(e){const t=e.target.closest('button');if(!t)return;obRead();
+  if(t.dataset.gpick){if($('pickp')){closePicker();return}openPicker(t,OB.g.ex||'bank',id=>{OB.g.ex=id;obRender()},id=>!EX[id].cardio);return}
+  if(t.dataset.ok){OB[t.dataset.ok==='sport'?'g':'p'][t.dataset.ok]=t.dataset.ov;if(t.dataset.ok==='sport'){OB.g.km='';OB.g.time=''}obRender();return}
+  if(t.dataset.oeq){const k=t.dataset.oeq;OB.eq.has(k)?OB.eq.delete(k):OB.eq.add(k);t.setAttribute('aria-pressed',String(!OB.eq.has(k)));return}
+  if(t.dataset.ologin){if(window.tfAuth)tfAuth.openLogin();return}
+  if(t.dataset.oskip){if(OB.s===1)OB.p={sex:'',exp:'fort',goal:OB.p.goal};if(OB.s===2){OB.g={sport:'lauf'};OB.p.goal='balance'}if(OB.s===3)OB.eq.clear();
+    if(OB.s===2){ST.goals=[];save()}OB.s++;obRender();return}
+  if(t.dataset.onext){if(OB.s>0&&!obApply(OB.s))return;OB.s++;obRender();return}
+  if(t.dataset.odone){obClose();setTimeout(()=>{const q=$('q');if(q){q.scrollIntoView({block:'center'});q.focus()}},50)}}
+/* Wer sich anmeldet, bekommt sein Profil aus dem Konto: Start-Flow schließen */
+addEventListener('tf-signin',()=>{if($('ob'))obClose()});
+if(ST.ob===0&&!ST.entries.length&&window.tfAuth)tfAuth.ready.then(u=>{if(!u&&ST.ob===0&&!ST.entries.length)obShow()});
 window.TF_APP={ST,EX,save,renderAll,toast};
 }
 </script>

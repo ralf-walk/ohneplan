@@ -231,6 +231,9 @@
     renderAccount();
   });
 
+  /* für den Start-Flow: Anmeldung öffnen und wissen, ob schon jemand angemeldet ist */
+  window.tfAuth = { ready: authReady, openLogin, configured, inWebView };
+
   /* ---------- Offline-Start (Service Worker) ---------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

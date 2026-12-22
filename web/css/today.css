@@ -1,0 +1,106 @@
+/* Bereich Heute: Eintragen- und Empfehlungs-Karte */
+#entry {
+  background: color-mix(in oklab, var(--ok) 10%, var(--panel));
+  border: 2.5px solid var(--ok);
+  box-shadow: 0 4px 18px color-mix(in oklab, var(--ok) 18%, transparent);
+}
+#entry h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#entry h2 .ebadge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  flex: none;
+}
+#entry h2 .ebadge svg {
+  width: 18px;
+  height: 18px;
+}
+#entry h2 .etitle {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#entry #q {
+  border-color: var(--ok);
+}
+#entry .mic:not(.on) {
+  background: var(--ok);
+  color: #fff;
+}
+@media (max-width: 899px) {
+  #v-heute .side {
+    display: contents;
+  }
+  #entry {
+    order: -1;
+  }
+}
+#sugg {
+  background: color-mix(in oklab, var(--acc) 9%, var(--panel));
+  border: 2px solid var(--acc);
+}
+.shead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.sbadge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--acc);
+  color: var(--accInk);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.sbadge svg {
+  width: 16px;
+  height: 16px;
+}
+.stitle {
+  font-size: clamp(26px, 3.4vw, 32px);
+}
+.why {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.gstrip {
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.gstrip:hover {
+  outline: 2px solid var(--line);
+}
+.gs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7em auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+.gs .gbar {
+  height: 10px;
+}
+.gs b {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  nav a {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+}

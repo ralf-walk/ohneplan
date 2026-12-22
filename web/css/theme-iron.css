@@ -1,0 +1,179 @@
+/* Design "Iron": gebürsteter Stahl, Blutrot, abgeschrägte Ecken. Überschreibt die Grundwerte. */
+:root[data-skin='d'] {
+  color-scheme: dark;
+  --bg: #121314;
+  --panel: #1d1f21;
+  --ink: #ecebe8;
+  --mute: #9b9ea3;
+  --line: #34373b;
+  --skin: #454a51;
+  --rest: #6b727b;
+  --acc: #e10600;
+  --accInk: #ffffff;
+  --under: #6f8fb8;
+}
+:root[data-skin='d'] body {
+  background: repeating-linear-gradient(90deg, #141516 0 2px, #121314 2px 5px);
+}
+:root[data-skin='d'] .card {
+  border-radius: 0;
+  border: 1px solid #3a3d41;
+  background: linear-gradient(180deg, #232528, #1b1d1f);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+:root[data-skin='d'] h1 {
+  text-transform: uppercase;
+  font-size: clamp(42px, 7vw, 64px);
+  font-weight: 900;
+  font-stretch: 62%;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 2px 0 #000;
+}
+:root[data-skin='d'] h1::before {
+  content: '';
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 4px;
+  background: var(--acc);
+  margin-bottom: 6px;
+}
+:root[data-skin='d'] h2 {
+  text-transform: uppercase;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+:root[data-skin='d'] h2::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 3px;
+  background: var(--acc);
+  margin-top: 6px;
+}
+:root[data-skin='d'] nav a {
+  border-radius: 0;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  font-size: 14px;
+}
+:root[data-skin='d'] nav a[aria-current='page'],
+:root[data-skin='d'] .seg button[aria-pressed='true'],
+:root[data-skin='d'] .btn.pri {
+  background: var(--acc);
+  color: #fff;
+}
+:root[data-skin='d'] .seg,
+:root[data-skin='d'] .chip,
+:root[data-skin='d'] .btn,
+:root[data-skin='d'] .seg button {
+  border-radius: 0;
+}
+:root[data-skin='d'] .seg {
+  background: #0f1011;
+  border: 1px solid #3a3d41;
+}
+:root[data-skin='d'] #entry {
+  border: 0;
+  box-shadow: inset 0 3px 0 var(--ok);
+  background: linear-gradient(180deg, #1f2a23, #1b1d1f);
+}
+:root[data-skin='d'] #sugg {
+  border: 0;
+  box-shadow: inset 0 3px 0 var(--acc);
+  background: linear-gradient(180deg, #2a1c1c, #1b1d1f);
+}
+:root[data-skin='d'] .stat b,
+:root[data-skin='d'] .num {
+  font-stretch: 62%;
+  font-weight: 900;
+}
+:root[data-skin='d'] .chip[aria-pressed='true'] {
+  background: #30343a;
+  color: #fff;
+  border-color: #4a4e54;
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+:root[data-skin='d'] .card {
+  position: relative;
+}
+:root[data-skin='d'] .card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+        to bottom left,
+        transparent 50%,
+        #4a4e54 50%,
+        #4a4e54 calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      )
+      top right/18px 18px no-repeat,
+    linear-gradient(
+        to bottom left,
+        transparent 50%,
+        #4a4e54 50%,
+        #4a4e54 calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      )
+      bottom left/18px 18px no-repeat;
+}
+:root[data-skin='d'] #entry::after,
+:root[data-skin='d'] #sugg::after {
+  inset: 0;
+}
+:root[data-skin='d'] #entry::after {
+  background: linear-gradient(
+      to bottom left,
+      transparent 50%,
+      var(--ok) 50%,
+      var(--ok) calc(50% + 3px),
+      transparent calc(50% + 3px)
+    )
+    top right/18px 18px no-repeat;
+}
+:root[data-skin='d'] #sugg::after {
+  background: linear-gradient(
+      to bottom left,
+      transparent 50%,
+      var(--acc) 50%,
+      var(--acc) calc(50% + 3px),
+      transparent calc(50% + 3px)
+    )
+    top right/18px 18px no-repeat;
+}
+:root[data-skin='d'] .sk {
+  stroke: #8d949c;
+  stroke-width: 1.2;
+}
+:root[data-skin='d'] #bodycard {
+  background: radial-gradient(ellipse at 50% 45%, #202326, #141517 75%);
+}
+:root[data-skin='d'] #entry h2 {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+:root[data-skin='d'] #entry h2::after {
+  flex: 0 0 100%;
+  width: auto;
+  background: linear-gradient(var(--acc), var(--acc)) 44px 0/38px 3px no-repeat;
+}
+@media (max-width: 700px) {
+  :root[data-skin='d'] nav {
+    background: #121314;
+    border-top: 2px solid var(--acc);
+  }
+  :root[data-skin='d'] nav a {
+    font-size: 10.5px;
+    letter-spacing: 0;
+    padding: 0 2px;
+    min-width: 0;
+    font-stretch: 80%;
+  }
+}

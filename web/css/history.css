@@ -1,0 +1,107 @@
+/* Bereiche Verlauf und Profil */
+.hist {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.er {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.hg {
+  border-top: 1px solid var(--line);
+}
+.hgh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hgh b {
+  flex: 1;
+  min-width: 0;
+}
+.hgh i {
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--mute);
+  transition: transform 0.15s;
+  width: 20px;
+  text-align: center;
+}
+.hg.open .hgh i {
+  transform: rotate(90deg);
+  color: var(--acc);
+}
+.hgs {
+  padding-bottom: 6px;
+}
+.er.esub {
+  border-top: 0;
+  padding: 0 0 0 14px;
+  min-height: 40px;
+}
+.er small {
+  display: block;
+  color: var(--mute);
+  font-size: 13px;
+}
+.er .x {
+  border: 0;
+  background: none;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--mute);
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+.field > span {
+  font-weight: 650;
+}
+.rirow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.adj {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.prose {
+  max-width: 68ch;
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.prose li {
+  margin-bottom: 4px;
+}

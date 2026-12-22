@@ -1,0 +1,238 @@
+/* Farben, Schrift, Kopfzeile, Navigation und Grundbausteine (Karten, Knöpfe, Chips) */
+/* VOICE everyday training tool: calm, direct, a little sporty
+   IDEA the chalk log beside the rack, turned into a living body chart you read at a glance
+   PICTURE front and back figure as heatmap (fatigue now or in the next days, or weekly balance), tap a muscle for details
+   COLOUR white or near-black ground, ink, heat ramp yellow to red for load, blue for actions and for too little
+   TYPE Archivo condensed 800 for titles and figures, Archivo 400 for text
+   LAYOUT laptop: body card left and sticky, entry, suggestion and week right; phone: title, body, entry, suggestion, tab bar at the bottom */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111315);
+  --ink: light-dark(#15171a, #ecebe7);
+  --mute: light-dark(#5c6068, #a3a7ae);
+  --panel: light-dark(#f3f2ef, #1a1d20);
+  --line: light-dark(#dfddd8, #30343a);
+  --skin: light-dark(#e6e3dc, #262a30);
+  --rest: light-dark(#cfccc4, #3d424a);
+  --acc: light-dark(#2347ff, #8096ff);
+  --accInk: light-dark(#ffffff, #0b0f22);
+  --h1: #f4c430;
+  --h2: #f08a2d;
+  --h3: #dc3b2a;
+  --under: light-dark(#4f78f0, #7393ff);
+  --ok: light-dark(#21915f, #3fbf86);
+  --over: #dc3b2a;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 Archivo,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3,
+.num {
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 46px);
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 19px;
+  font-stretch: 85%;
+}
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px max(4vw, 16px) 16px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.top p {
+  color: var(--mute);
+  margin-top: 4px;
+}
+nav {
+  display: flex;
+  gap: 6px;
+}
+nav a {
+  padding: 0 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 650;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+nav a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+nav svg {
+  width: 20px;
+  height: 20px;
+  display: none;
+}
+main {
+  padding: 0 max(4vw, 16px) 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.view {
+  display: none;
+}
+.view.on {
+  display: block;
+}
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.side {
+  display: grid;
+  gap: 20px;
+}
+.card {
+  background: var(--panel);
+  border-radius: 22px;
+  padding: clamp(16px, 2.4vw, 24px);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.between {
+  justify-content: space-between;
+}
+.mute {
+  color: var(--mute);
+}
+.small {
+  font-size: 14px;
+}
+.note {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 12px;
+}
+.seg {
+  display: inline-flex;
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.seg button {
+  border: 0;
+  background: none;
+  padding: 0 14px;
+  border-radius: 999px;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--mute);
+}
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--bg);
+}
+.btn.pri {
+  background: var(--acc);
+  color: var(--accInk);
+  border-color: transparent;
+}
+.btn.dark {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+.btn.warn {
+  color: var(--over);
+}
+.linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--acc);
+  font-weight: 650;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 36px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 40px;
+  text-align: left;
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}

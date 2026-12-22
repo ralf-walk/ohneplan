@@ -71,36 +71,6 @@ function drawFigures() {
   musclePaths = [...document.querySelectorAll('.mu')];
 }
 
-const markIcon = (x) => `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${x}</svg>`;
-
-const GOAL_MARKS = {
-  haken: [
-    'Haken',
-    markIcon(
-      '<circle cx="8" cy="8" r="6" fill="var(--ok)"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    ),
-  ],
-  puls: ['Puls', markIcon('<rect x="2" y="2" width="12" height="12" rx="4" class="mkpuls"/>')],
-  kontur: [
-    'Kontur',
-    markIcon(
-      '<rect x="2.5" y="2.5" width="11" height="11" rx="4" fill="var(--rest)" stroke="var(--ok)" stroke-width="2.4"/>',
-    ),
-  ],
-  schraffur: [
-    'Schraffur',
-    markIcon(
-      '<defs><pattern id="hatchL" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="4" fill="var(--ok)"/></pattern></defs><rect x="2" y="2" width="12" height="12" rx="4" fill="var(--rest)"/><rect x="2" y="2" width="12" height="12" rx="4" fill="url(#hatchL)"/>',
-    ),
-  ],
-  glow: [
-    'Leuchten',
-    markIcon(
-      '<rect x="4" y="4" width="8" height="8" rx="3" fill="var(--rest)" stroke="var(--ok)" stroke-width="1.2" style="filter:drop-shadow(0 0 2.5px var(--ok))"/>',
-    ),
-  ],
-};
-
 /** Zeichnet Körpergrafik, Legende, Gesamtbelastung und Details neu. */
 export function renderBodyMap() {
   drawFigures();
@@ -114,10 +84,17 @@ export function renderBodyMap() {
     p.classList.toggle('sel', m === ui.selectedMuscle);
     p.classList.toggle('pv', ui.previewMuscles.has(m));
   }
-  const done = new Set(Object.keys(MUSCLES).filter((m) => !isMuscleOff(m) && weeklySets(m, now) >= weeklyTarget(m)[0]));
+  // Grünes Leuchten nur in der 7-Tage-Bilanz und nur im Zielbereich, nicht bei "zu viel".
+  const done = new Set(
+    ui.mode === 'rec'
+      ? []
+      : Object.keys(MUSCLES).filter((m) => {
+          const [lo, hi] = weeklyTarget(m);
+          return !isMuscleOff(m) && v[m] >= lo && v[m] <= hi;
+        }),
+  );
   for (const t of document.querySelectorAll('.tick,.ov')) t.classList.toggle('on', done.has(t.dataset.tm));
-  const mk = 'glow';
-  document.querySelector('.figs').dataset.mark = mk;
+  document.querySelector('.figs').dataset.mark = 'glow';
   for (const p of musclePaths) {
     p.style.setProperty('--f', p.style.fill);
     p.classList.toggle('done', done.has(p.dataset.m));
@@ -128,7 +105,7 @@ export function renderBodyMap() {
     : 'Jetzt';
   $('legend').innerHTML =
     ui.mode === 'rec'
-      ? `<span>erholt</span><span class="ramp"></span><span>stark belastet</span><span class="sw">${GOAL_MARKS[mk][1]}7-Tage-Ziel erreicht</span>`
+      ? '<span>erholt</span><span class="ramp"></span><span>stark belastet</span>'
       : '<span class="sw"><i style="background:var(--under)"></i>zu wenig</span><span class="sw"><i style="background:var(--ok)"></i>im Ziel</span><span class="sw"><i style="background:var(--over)"></i>zu viel</span>';
   const sl = systemicLoad(at);
   const hr = recentHardCardio(at);

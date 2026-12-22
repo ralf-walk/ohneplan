@@ -4,7 +4,7 @@ Stand 21.12.2026. Aufbau des Repos:
 
 | Datei | Wofür |
 |---|---|
-| `web/` | Die App (Cloudflare Pages). `firebase-config.js` ist die einzige Datei, die du anpassen musst. |
+| `web/` | Die App (Cloudflare Pages). `firebase-config.js` ist die einzige Datei, die du anpassen musst. Aufbau des Codes: siehe [README](README.md#aufbau-der-web-app). |
 | `web/tf-bridge.js` | Login (Google, E-Mail/Passwort), Speichern in Firestore, Verbindung zum KI-Coach, Import |
 | `worker/` | KI-Coach (Cloudflare Worker). Prüft das Login, hält den Anthropic-API-Key geheim. `npm run build` erzeugt `dist/worker.js`. |
 | `firestore.rules` | Sicherheitsregeln: jede Person sieht nur ihre eigenen Daten |

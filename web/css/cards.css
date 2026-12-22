@@ -1,0 +1,141 @@
+/* Listen, Wochenbilanz und Ziele */
+.sl {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.sx {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 58px;
+}
+.sx small {
+  display: block;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 400;
+}
+.sx .add {
+  color: var(--acc);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.wsum {
+  margin-top: 6px;
+}
+.wrows {
+  margin-top: 12px;
+}
+.wr {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr) 6.6em;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 5px 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  border-radius: 8px;
+}
+.wt {
+  position: relative;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.wt .band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in oklab, var(--ok) 22%, transparent);
+}
+.wt .fill {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 4px;
+}
+.wv {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wv small {
+  color: var(--mute);
+}
+.goal {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.goal:first-of-type {
+  border-top: 0;
+}
+.gbar {
+  height: 14px;
+  background: var(--bg);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.gbar i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: var(--acc);
+}
+.gform {
+  display: grid;
+  gap: 10px;
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.gform .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gform label {
+  font-size: 13px;
+  color: var(--mute);
+  display: grid;
+  gap: 4px;
+}
+.gform input,
+.gform select {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  padding: 0 10px;
+  font-size: 16px;
+  width: 100%;
+}
+.sys {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.sys .wt .fill {
+  top: 0;
+  bottom: 0;
+}

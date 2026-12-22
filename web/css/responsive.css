@@ -1,0 +1,96 @@
+/* Meldung am unteren Rand und Anpassungen je Bildschirmgröße */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 14px;
+  display: none;
+  gap: 14px;
+  align-items: center;
+  z-index: 30;
+  width: max-content;
+  max-width: min(92vw, 560px);
+  font-size: 15px;
+}
+#toast.on {
+  display: flex;
+}
+#toast button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 36px;
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+  .bodycol {
+    position: sticky;
+    top: 12px;
+  }
+  .hist {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+@media (max-width: 700px) {
+  nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  nav a {
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+    font-size: 13px;
+    min-height: 52px;
+    border-radius: 14px;
+  }
+  nav svg {
+    display: block;
+  }
+  body {
+    padding-bottom: 84px;
+  }
+  #toast {
+    bottom: 92px;
+  }
+}
+@media (max-width: 440px) {
+  .wr {
+    grid-template-columns: 7.6em minmax(0, 1fr) 5.4em;
+    font-size: 14px;
+  }
+  .stat b {
+    font-size: 20px;
+  }
+  .pc .fields {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu {
+    transition: none;
+  }
+  .mic.on::after {
+    animation: none;
+  }
+}

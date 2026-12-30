@@ -11,6 +11,7 @@ import { refreshAll } from './refresh.js';
 import { hint, toast } from './feedback.js';
 import { closePicker, openPicker } from './picker.js';
 import { renderBodyMap } from './body-map.js';
+import { prepareMuscleFeedback } from './muscle-feedback.js';
 import { cardHtml, footerHtml, groupItems } from './entry-card.js';
 import { renderExamples } from './examples.js';
 
@@ -94,6 +95,7 @@ function saveItems(ix) {
           ...(it.rir != null ? { rir: it.rir } : {}),
         };
   });
+  const showTrained = prepareMuscleFeedback(added);
   state.entries.push(...added);
   save();
   const first = added[0];
@@ -112,6 +114,7 @@ function saveItems(ix) {
       behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth',
     });
   }
+  showTrained();
   const nx = new Set(added.map((a) => a.ex)).size;
   toast(
     nx > 1

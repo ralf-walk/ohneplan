@@ -1,0 +1,19 @@
+/* Animation der gerade trainierten Muskeln, siehe js/ui/muscle-feedback.js */
+.fx {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: auto;
+  pointer-events: none;
+  overflow: visible;
+}
+.fxglow {
+  will-change: opacity;
+}
+.fxm {
+  stroke: var(--panel);
+  stroke-width: 1.3;
+  transform-box: fill-box;
+  transform-origin: center;
+}

@@ -139,6 +139,33 @@ export function parseInput() {
   renderPreview();
 }
 
+/** Bestätigt neue Entwürfe: Karten bleiben stehen, leuchten kurz auf, das Eingabefeld wird frei. */
+function confirmDrafts(nw) {
+  for (const i of nw) {
+    i.kept = 1;
+    i.flash = 1;
+  }
+  $('q').value = '';
+  renderExamples();
+  renderPreview();
+  for (const i of nw) delete i.flash;
+  hint('Übernommen. Du kannst direkt die nächste Übung eingeben oder unten speichern.');
+  const f = $('preview').querySelector('.flash');
+  if (f) {
+    f.scrollIntoView({
+      block: 'nearest',
+      behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+}
+
+/** Hängt fertige Entwürfe (z. B. aus dem Verlauf) an die Vorschau an. */
+export function addDrafts(items) {
+  clearTimeout(inputTimer);
+  ui.draftItems.push(...items);
+  confirmDrafts(items);
+}
+
 /** Holt noch nicht gespeicherte Eingaben zurück (bis 3 Tage alt). */
 export function restoreDraft() {
   try {
@@ -290,21 +317,6 @@ export function initEntry() {
     parseInput();
     const nw = ui.draftItems.filter((i) => !i.kept);
     if (!nw.length) return;
-    for (const i of nw) {
-      i.kept = 1;
-      i.flash = 1;
-    }
-    $('q').value = '';
-    renderExamples();
-    renderPreview();
-    for (const i of nw) delete i.flash;
-    hint('Übernommen. Du kannst direkt die nächste Übung eingeben oder unten speichern.');
-    const f = $('preview').querySelector('.flash');
-    if (f) {
-      f.scrollIntoView({
-        block: 'nearest',
-        behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth',
-      });
-    }
+    confirmDrafts(nw);
   });
 }

@@ -7,7 +7,7 @@ import { load, save, saveLocal, state } from './state/store.js';
 import { initBodyMap, preselectMuscle, renderBodyMap } from './ui/body-map.js';
 import { initDictation } from './ui/dictation.js';
 import { renderEnduranceCard } from './ui/endurance-card.js';
-import { initEntry, restoreDraft } from './ui/entry.js';
+import { addDrafts, initEntry, restoreDraft } from './ui/entry.js';
 import { initExamples, renderExamples } from './ui/examples.js';
 import { initExercises, renderExercises } from './ui/exercises.js';
 import { toast } from './ui/feedback.js';
@@ -56,7 +56,7 @@ startCloudSync({ onStatus: renderSyncStatus, notify: toast, onData: renderAll })
 initBodyMap();
 initPicker();
 initEntry();
-initExamples();
+initExamples(addDrafts);
 initDictation();
 initSuggestion();
 initWeek();

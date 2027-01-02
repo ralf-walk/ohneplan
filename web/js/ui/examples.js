@@ -3,7 +3,7 @@ import { HOUR, dayKey, escapeHtml, formatDuration, normalize } from '../lib/form
 import { $ } from '../lib/dom.js';
 import { MUSCLES } from '../data/muscles.js';
 import { EXERCISES, EXERCISE_LIST, TIMED, weightMode } from '../data/exercises.js';
-import { INTENSITIES } from '../data/training.js';
+import { INTENSITIES, feelFromRir } from '../data/training.js';
 import { save, state } from '../state/store.js';
 import { ui } from '../state/ui-state.js';
 import { isUnavailable } from '../model/availability.js';
@@ -71,7 +71,24 @@ function recentExercises(q) {
   return ids.map((id) => ({ id, ...summarizeLastSession(id) }));
 }
 
-/** Letzte Einheit einer Übung: t = Anzeigetext, f = Text für das Eingabefeld. */
+/** Sätze der letzten Einheit als Entwürfe: eine Zeile, wenn alle gleich waren, sonst eine Zeile je Satz. */
+function draftsFromSets(id, sets) {
+  const drafts = sets.map((e) => ({
+    ex: id,
+    sets: 1,
+    reps: e.reps || null,
+    kg: e.kg ?? null,
+    ...(e.rir != null ? { rir: e.rir } : {}),
+    feel: feelFromRir(e.rir) || 'normal',
+    feelW: 'normal',
+    guess: [],
+  }));
+  const [first] = drafts;
+  const same = drafts.every((d) => d.reps === first.reps && (d.kg || 0) === (first.kg || 0) && d.rir === first.rir);
+  return same ? [{ ...first, sets: drafts.length }] : drafts;
+}
+
+/** Letzte Einheit einer Übung: t = Anzeigetext, dazu bei Kraft items = fertige Entwürfe, bei Ausdauer f = Text für das Eingabefeld. */
 function summarizeLastSession(id) {
   const last = {};
   for (const e of state.entries) if (e.ex === id && (!last[id] || e.t > last[id])) last[id] = e.t;
@@ -90,6 +107,7 @@ function summarizeLastSession(id) {
     }
     const S = [];
     for (const e of es) for (let i = 0; i < Math.max(1, e.sets || 1); i++) S.push(e);
+    const items = draftsFromSets(id, S);
     const n = S.length;
     const rs = S.map((e) => e.reps || 0);
     const ks = S.map((e) => +e.kg || 0);
@@ -98,7 +116,7 @@ function summarizeLastSession(id) {
     const k0 = Math.min(...ks);
     const k1 = Math.max(...ks);
     const km = weightMode(id);
-    if (TIMED.has(id)) return { t: `${x.n} ${n} × ${rg(r0, r1)} s`, f: `${x.n} ${n}x${r1} Sekunden` };
+    if (TIMED.has(id)) return { t: `${x.n} ${n} × ${rg(r0, r1)} s`, items };
     const kgT =
       km === 'none' || k1 === 0
         ? ''
@@ -108,12 +126,7 @@ function summarizeLastSession(id) {
             : ` + ${rg(k0, k1, dn)} kg`
           : ` bei ${rg(k0, k1, dn)} kg`;
     const t = `${x.n} ${n} ${n === 1 ? 'Satz' : 'Sätze'}, ${rg(r0, r1)} Wdh.${kgT}`;
-    const uni = r0 === r1 && k0 === k1;
-    const f =
-      uni || km === 'none' || k1 === 0
-        ? `${x.n} ${n}x${Math.round(rs.reduce((a, b) => a + b, 0) / n)}${k1 ? ' ' + dot(k1) + ' kg' : ''}`
-        : `${x.n} ${S.map((e) => `${e.reps} bei ${dot(+e.kg || 0)}`).join(', ')}`;
-    return { t, f };
+    return { t, items };
   }
 }
 
@@ -133,14 +146,14 @@ export function renderExamples() {
           my
             .map(
               (x) =>
-                `<span class="xchip"><button class="chip" type="button" data-fill="${escapeHtml(x.f)}">${escapeHtml(x.t)}</button><button type="button" class="xdel" data-hs="${x.id}" aria-label="${escapeHtml(EXERCISES[x.id].n)} aus den Vorschlägen entfernen">×</button></span>`,
+                `<span class="xchip"><button class="chip" type="button" data-fill="${x.id}">${escapeHtml(x.t)}</button><button type="button" class="xdel" data-hs="${x.id}" aria-label="${escapeHtml(EXERCISES[x.id].n)} aus den Vorschlägen entfernen">×</button></span>`,
             )
             .join('')
         : '';
 }
 
-/** Einmal beim Start aufrufen: hängt die Klick- und Eingabe-Handler an. */
-export function initExamples() {
+/** Einmal beim Start aufrufen: hängt die Klick-Handler an. addDrafts übernimmt fertige Entwürfe in die Vorschau. */
+export function initExamples(addDrafts) {
   $('examples').addEventListener('click', (e) => {
     const h = e.target.closest('[data-hs],[data-hsall]');
     if (h) {
@@ -161,7 +174,12 @@ export function initExamples() {
     const b = e.target.closest('.chip');
     if (!b) return;
     for (const i of ui.draftItems) i.kept = 1;
-    $('q').value = b.dataset.fill || b.textContent;
+    const { items, f } = summarizeLastSession(b.dataset.fill);
+    if (items) {
+      addDrafts(items);
+      return;
+    }
+    $('q').value = f;
     $('f').requestSubmit();
   });
 }
